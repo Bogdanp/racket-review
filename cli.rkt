@@ -63,14 +63,22 @@
 (module+ main
   (require racket/cmdline
            raco/command-name)
+  (define num-places 0)
   (define filenames
     (command-line
      #:program (short-program+command-name)
+     #:once-each
+     [("-j" "--jobs")
+      N "Review up to <N> files in parallel"
+      (define n (string->number N))
+      (unless (positive? n)
+        (error "N must be >= 1"))
+      (set! num-places n)]
      #:args (filename . filenames)
      (map path->complete-path (cons filename filenames))))
   (define ok?s
-    (if ((length filenames) . > . n-procs)
-        (go-parallel filenames)
+    (if (num-places . > . 1)
+        (go-parallel filenames num-places)
         (go-sequential filenames)))
   (unless (andmap values ok?s)
     (exit 1)))
