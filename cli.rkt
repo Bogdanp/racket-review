@@ -58,7 +58,7 @@
 
 (define (go-sequential filenames)
   (for/list ([filename (in-list filenames)])
-    (null? (go filename))))
+    (go filename)))
 
 (module+ main
   (require racket/cmdline
