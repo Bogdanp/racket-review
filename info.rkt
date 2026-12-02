@@ -15,4 +15,4 @@
 (define test-omit-paths 'all)
 
 (define raco-commands
-  '(("review" review/cli "run the review utility" #f)))
+  '(("review" (submod review/cli main) "run the review utility" #f)))
